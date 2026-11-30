@@ -103,12 +103,12 @@
   <div class="kicker">The problem</div>
   <h1>India's frontline health workers spend their time writing about care instead of giving it.</h1>
   <div class="cols c3">
-    <div class="card"><div class="num">~10 lakh</div><h2>ASHAs across India</h2><p>Accredited Social Health Activists are the first contact for pregnant women, newborns, TB patients and the elderly in their villages.</p></div>
+    <div class="card"><div class="num">9.8 lakh</div><h2>ASHAs in position across India</h2><p>Accredited Social Health Activists are the first contact for pregnant women, newborns, TB patients and the elderly in their villages.</p></div>
     <div class="card"><div class="num">Many registers</div><h2>Paper and app, often twice</h2><p>Every home visit is written up by hand in separate registers and typed again into apps on small screens, in a script and language that may not be hers.</p></div>
     <div class="card"><div class="num">Late alerts</div><h2>Danger signs wait</h2><p>High BP with swelling in pregnancy, or a low-weight newborn, needs referral today. Spotted in a register at month-end, it is too late.</p></div>
   </div>
   <p class="lead" style="margin-top:28px">Patchy network, many languages and forms built for typing all make the data slower, thinner and less reliable than the care she actually gives.</p>
-  <div class="foot"><span>Āshā Voice</span><span>2</span></div>
+  <div class="foot"><span>Source: NHSRC, Annual ASHA Update 2020-21 (9.83 lakh ASHAs in position against a target of 10.35 lakh)</span><span>2</span></div>
 </section>
 
 <!-- 3 · Users -->
@@ -116,7 +116,7 @@
   <div class="kicker">Our users</div>
   <h1>Built for the ASHA first, and for the people who act on her data.</h1>
   <div class="cols c3">
-    <div class="card"><span class="tag t-sf">Primary user</span><h2>The ASHA worker</h2><ul><li>Visits 5 to 15 homes a day, on foot</li><li>Uses an entry-level Android phone with patchy data</li><li>Speaks Marathi, Hindi or her own language, often mixed with English words ("BP", "tablet")</li><li>Skilled and experienced, but short on time</li></ul></div>
+    <div class="card"><span class="tag t-sf">Primary user</span><h2>The ASHA worker</h2><ul><li>Visits several homes a day, often on foot</li><li>Uses an entry-level Android phone with patchy data</li><li>Speaks Marathi, Hindi or her own language, often mixed with English words ("BP", "tablet")</li><li>Skilled and experienced, but short on time</li></ul></div>
     <div class="card"><span class="tag t-navy">Receives alerts</span><h2>The ANM</h2><ul><li>Auxiliary Nurse Midwife who supervises a group of ASHAs</li><li>Needs danger cases the same day, not in a monthly report</li><li>Gets one-tap notifications with the visit's data</li></ul></div>
     <div class="card"><span class="tag t-green">Uses the records</span><h2>PHC and block health teams</h2><ul><li>Medical officers and supervisors who plan follow-ups</li><li>Need clean, structured pregnancy, newborn, TB and daily registers</li><li>Benefit from complete, timely data</li></ul></div>
   </div>
@@ -196,6 +196,22 @@
   <div class="foot"><span>Āshā Voice</span><span>7</span></div>
 </section>
 
+<!-- 13 · Alternatives -->
+<section class="slide">
+  <div class="kicker">Why not paper or a typing app?</div>
+  <h1>Voice removes the step that slows everything else down.</h1>
+  <table>
+    <tr><th></th><th>Paper registers</th><th>Typing-based phone apps</th><th>Āshā Voice</th></tr>
+    <tr><td>Recording a visit</td><td>Written by hand, often copied into more than one register</td><td>Many form fields on a small screen, often re-entered from paper</td><td><b>One spoken sentence, read back and confirmed</b></td></tr>
+    <tr><td>Her language</td><td>Yes, but hard for others to read and add up</td><td>Usually a fixed menu language</td><td><b>Six languages, including mixed speech ("BP 140 बाय 95")</b></td></tr>
+    <tr><td>Danger signs</td><td>Noticed when someone reads the register</td><td>Depends on the app</td><td><b>Flagged the moment she confirms; the ANM is alerted in one tap</b></td></tr>
+    <tr><td>No network</td><td>Works</td><td>Varies by app</td><td><b>Saves on the phone and syncs later</b> (recognition needs network today)</td></tr>
+    <tr><td>Data quality</td><td>Gaps found at month-end</td><td>Structured, but rushed entries miss fields</td><td><b>Structured; asks only for what's missing</b></td></tr>
+  </table>
+  <p class="lead" style="font-size:18px;margin-top:18px">Āshā Voice is meant to feed existing reporting, not replace it: the registers it fills can sync to the systems states already use.</p>
+  <div class="foot"><span>Āshā Voice</span><span>8</span></div>
+</section>
+
 <!-- 8 · How it works -->
 <section class="slide">
   <div class="kicker">How it works</div>
@@ -212,7 +228,7 @@
     <div class="step"><span class="tag t-sf">5 · Speak</span><h2>Female voice</h2><p>The phone's own voice, or Google WaveNet from the server when the phone has none.</p></div>
   </div>
   <p class="lead" style="font-size:18px">Web app (React, TypeScript), a small Node server, one-command Docker start. No secret keys are needed to run it.</p>
-  <div class="foot"><span>Āshā Voice</span><span>8</span></div>
+  <div class="foot"><span>Āshā Voice</span><span>9</span></div>
 </section>
 
 <!-- 9 · Dependencies -->
@@ -230,7 +246,7 @@
     <tr><td>Clinical protocols</td><td>Danger thresholds (BP ≥ 140/90, newborn &lt; 2.5 kg, TB missed ≥ 3 days)</td><td>Rules are code and tested; they need sign-off from a clinician before field use</td></tr>
     <tr><td>Government systems</td><td>Where the records finally go (e.g. RCH portal, Nikshay for TB)</td><td>Prototype syncs to a mock portal; real integration is part of the launch plan</td></tr>
   </table>
-  <div class="foot"><span>Āshā Voice</span><span>9</span></div>
+  <div class="foot"><span>Āshā Voice</span><span>10</span></div>
 </section>
 
 <!-- 10 · Launch plan -->
@@ -238,15 +254,35 @@
   <div class="kicker">Launch plan</div>
   <h1>Prove it with real ASHAs in Maharashtra, then grow block by block.</h1>
   <div class="cols c4">
-    <div class="card phase"><div class="when">Now · Week 0</div><h2>Prototype</h2><ul><li>Full loop working in 6 languages</li><li>Public code, Docker, live link</li><li>150 automated tests</li></ul></div>
+    <div class="card phase"><div class="when">Now · Week 0</div><h2>Prototype</h2><ul><li>Full loop working in 6 languages</li><li>Public code, Docker, live link</li><li>150 automated tests</li><li><b>Not yet field-tested:</b> the pilot is the first test with ASHAs</li></ul></div>
     <div class="card phase"><div class="when">Weeks 1–4</div><h2>Field pilot</h2><ul><li>5–10 ASHAs at one PHC in Maharashtra, Marathi and Hindi</li><li>Real recordings to tune vocabulary</li><li>Measure accuracy and time saved</li></ul></div>
     <div class="card phase"><div class="when">Months 2–3</div><h2>Harden</h2><ul><li>Clinician review of danger rules; add more danger signs</li><li>On-device speech recognition for true offline use</li><li>Installable app (PWA) and data-privacy review (DPDP Act)</li></ul></div>
     <div class="card phase"><div class="when">Months 4–6</div><h2>Block rollout</h2><ul><li>Partner with a district health office</li><li>Sync to existing government reporting</li><li>ANM dashboard and training kit</li></ul></div>
   </div>
-  <div class="foot"><span>Āshā Voice</span><span>10</span></div>
+  <div class="foot"><span>Āshā Voice</span><span>11</span></div>
 </section>
 
-<!-- 11 · Success -->
+
+<!-- 11 · Cost and funding -->
+<section class="slide">
+  <div class="kicker">Cost and who pays</div>
+  <h1>Low cost per ASHA: the phone does the work.</h1>
+  <table>
+    <tr><th>Cost item</th><th>Per ASHA per month</th><th>Why</th></tr>
+    <tr><td>Understanding speech, rules, storage</td><td>₹0</td><td>Runs on the phone she already carries</td></tr>
+    <tr><td>Speech recognition</td><td>₹0 today</td><td>Built into Chrome. Planned on-device models have no per-use fee</td></tr>
+    <tr><td>Female voice from the server</td><td>About ₹35–140 at list price, often ₹0</td><td>Only when the phone has no voice for her language. Assumes ~10 visits a day and ~400 spoken characters each, at Google's published $4–16 per million characters. Repeated prompts are cached, and the free tier covers small pilots</td></tr>
+    <tr><td>AI help with unusual phrasing</td><td>Optional</td><td>Pay per use and can be switched off; the on-phone parser works alone</td></tr>
+    <tr><td>Server</td><td>A few rupees</td><td>One small shared server can serve a whole block</td></tr>
+  </table>
+  <div class="cols c2" style="margin-top:20px">
+    <div class="card"><h2>Pilot</h2><p>A small grant, CSR or incubator support. The main costs are training time and a server; the phones are the ASHAs' own.</p></div>
+    <div class="card"><h2>At scale</h2><p>State health budgets under the National Health Mission, which already fund tools and incentives for ASHAs, planned through each state's yearly programme budget.</p></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>12</span></div>
+</section>
+
+<!-- 12 · Success -->
 <section class="slide">
   <div class="kicker">How we'll know it works</div>
   <h1>Clear pilot measures, decided before the pilot starts.</h1>
@@ -258,20 +294,7 @@
     <div class="card"><span class="tag t-navy">Coverage</span><h2>Complete records</h2><p>Share of visits with every required field, compared with paper.</p></div>
     <div class="card"><span class="tag t-green">Cost</span><h2>Running cost per ASHA</h2><p>Speech and voice usage per month, kept within free tiers where possible.</p></div>
   </div>
-  <div class="foot"><span>Āshā Voice</span><span>11</span></div>
-</section>
-
-<!-- 12 · Why this, why now -->
-<section class="slide">
-  <div class="kicker">Why it can work</div>
-  <h1>It meets ASHAs where they already are: talking.</h1>
-  <p class="big-quote">ASHAs already explain every visit out loud, to the family, the ANM and the PHC. Āshā Voice turns that explanation into the record, so documentation stops competing with care.</p>
-  <div class="cols c3" style="margin-top:34px">
-    <div class="card"><h2>No new habit to learn</h2><p>Speak naturally, in your language, with mixed English words.</p></div>
-    <div class="card"><h2>Cheap to run</h2><p>Runs on phones ASHAs already carry. Paid services are optional and capped.</p></div>
-    <div class="card"><h2>Safe by design</h2><p>Read-back before saving, and fixed rules for danger alerts.</p></div>
-  </div>
-  <div class="foot"><span>Āshā Voice</span><span>12</span></div>
+  <div class="foot"><span>Āshā Voice</span><span>13</span></div>
 </section>
 
 <!-- 13 · Links -->
@@ -284,7 +307,7 @@
     <p><b style="color:var(--saffron)">Run locally</b> &nbsp; <span class="mono" style="color:#fff">docker compose up --build</span> <span style="color:#9fb2cc">(no keys needed)</span></p>
   </div>
   <p class="lead" style="margin-top:36px">Next step: a two-week pilot with ASHAs at one PHC in Maharashtra. We're looking for a health partner to run it with.</p>
-  <div class="foot"><span>Sarvesh Mohite · Sardar Patel Institute of Technology · Maharashtra</span><span>13</span></div>
+  <div class="foot"><span>Sarvesh Mohite · Sardar Patel Institute of Technology · Maharashtra</span><span>14</span></div>
 </section>
 
 </body>
