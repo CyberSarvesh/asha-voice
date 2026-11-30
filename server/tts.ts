@@ -49,14 +49,26 @@ async function azure(text: string, lang: string): Promise<Buffer> {
   return Buffer.from(await r.arrayBuffer());
 }
 
+/**
+ * Female voice per language (Google). WaveNet where the language has one, Standard for Telugu —
+ * both sit in Google's larger free tier (the newer Neural2/Chirp voices have a smaller one).
+ */
+const GOOGLE_VOICES: Record<string, string> = {
+  "hi-IN": "hi-IN-Wavenet-A",
+  "en-IN": "en-IN-Wavenet-A",
+  "mr-IN": "mr-IN-Wavenet-A",
+  "bn-IN": "bn-IN-Wavenet-A",
+  "ta-IN": "ta-IN-Wavenet-A",
+  "te-IN": "te-IN-Standard-A",
+};
+
 async function google(text: string, lang: string): Promise<Buffer> {
   const r = await fetch("https://texttospeech.googleapis.com/v1/text:synthesize", {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Goog-Api-Key": process.env.GOOGLE_TTS_API_KEY! },
     body: JSON.stringify({
       input: { text },
-      // Google picks its best female voice for the language.
-      voice: { languageCode: lang, ssmlGender: "FEMALE" },
+      voice: { languageCode: lang, name: GOOGLE_VOICES[lang], ssmlGender: "FEMALE" },
       audioConfig: { audioEncoding: "MP3", speakingRate: 0.92 },
     }),
     signal: AbortSignal.timeout(10000),

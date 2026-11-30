@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview --host",
     "test": "tsx tests/parser.test.ts && tsx tests/languages.test.ts",
-    "start": "node server/index.ts"
+    "start": "node --env-file-if-exists=.env server/index.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

@@ -25,11 +25,11 @@ function ashaApi() {
 }
 
 export default defineConfig(({ mode }) => {
-  // Make ANTHROPIC_API_KEY from a local .env visible to the server code only
-  // (no VITE_ prefix, so it never reaches the browser bundle).
+  // Make the server keys from a local .env visible to the server code only
+  // (no VITE_ prefix, so they never reach the browser bundle).
   const env = loadEnv(mode, process.cwd(), "");
-  if (env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_API_KEY) {
-    process.env.ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY;
+  for (const k of ["ANTHROPIC_API_KEY", "AZURE_SPEECH_KEY", "AZURE_SPEECH_REGION", "GOOGLE_TTS_API_KEY"]) {
+    if (env[k] && !process.env[k]) process.env[k] = env[k];
   }
   return { plugins: [react(), ashaApi()] };
 });
