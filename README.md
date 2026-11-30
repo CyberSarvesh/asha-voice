@@ -1,5 +1,7 @@
 # आशा आवाज़ (ASHA Awaaz)
 
+**Live:** https://asha-voice-nfph.onrender.com (open in Chrome, tap **Demo** for the guided tour) · **Pitch deck:** [docs/Asha-Voice-Pitch-Deck.pdf](docs/Asha-Voice-Pitch-Deck.pdf)
+
 A voice-first visit recorder for ASHA workers. She speaks one sentence at the doorstep, the app reads it back, and the registers fill themselves. Danger signs are flagged right away using fixed medical rules.
 
 ## Run

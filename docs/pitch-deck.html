@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Āshā Voice: pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Devanagari:wght@400;600&family=IBM+Plex+Mono:wght@500&family=Noto+Sans+Tamil:wght@500&family=Noto+Sans+Telugu:wght@500&family=Noto+Sans+Bengali:wght@500&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #15181c; --ink-2: #4c5562; --ink-3: #79818c;
+    --paper: #f2f3f0; --card: #ffffff; --line: #dfe2dc;
+    --navy: #1f3a5f; --navy-2: #2d5287; --navy-soft: #e6ecf4;
+    --saffron: #e39a26; --saffron-soft: #fbf0dc;
+    --red: #c22d3b; --red-soft: #fbeaeb; --amber: #a5640c; --amber-soft: #fbf1e0; --green: #2b774c; --green-soft: #e6f2eb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "IBM Plex Sans", "IBM Plex Sans Devanagari", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Bengali", sans-serif; color: var(--ink); background: #888; }
+  .slide {
+    width: 1280px; height: 720px; position: relative; overflow: hidden;
+    background: var(--paper); padding: 64px 80px 56px; display: flex; flex-direction: column;
+    page-break-after: always; break-after: page;
+  }
+  @media screen { .slide { margin: 24px auto; box-shadow: 0 10px 40px rgba(0,0,0,.3); } }
+  .kicker { font: 600 14px/1 "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+  .kicker::before { content: ""; width: 26px; height: 3px; background: var(--saffron); border-radius: 2px; }
+  h1 { font-size: 46px; line-height: 1.12; font-weight: 600; letter-spacing: -.015em; max-width: 1000px; }
+  h2 { font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  p, li { font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  .lead { font-size: 23px; line-height: 1.45; color: var(--ink-2); margin-top: 18px; max-width: 1000px; }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 28px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+  .grow { flex: 1; }
+  .cols { display: grid; gap: 22px; margin-top: 34px; }
+  .c2 { grid-template-columns: 1fr 1fr; } .c3 { grid-template-columns: repeat(3, 1fr); } .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; }
+  .card h2 { font-size: 20px; }
+  .card p, .card li { font-size: 16.5px; }
+  .card ul { padding-left: 18px; } .card li + li { margin-top: 6px; }
+  .num { font-size: 44px; font-weight: 700; color: var(--navy); letter-spacing: -.02em; line-height: 1; margin-bottom: 10px; }
+  .tag { display: inline-block; font: 600 12px/1 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; margin-bottom: 12px; }
+  .t-navy { background: var(--navy-soft); color: var(--navy); } .t-sf { background: var(--saffron-soft); color: var(--amber); }
+  .t-red { background: var(--red-soft); color: var(--red); } .t-green { background: var(--green-soft); color: var(--green); }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  th, td { text-align: left; padding: 9px 18px; font-size: 14.5px; line-height: 1.4; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 12.5px/1.2 "IBM Plex Mono", monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); background: #f7f8f6; }
+  td:first-child { font-weight: 600; color: var(--ink); width: 24%; }
+  tr:last-child td { border-bottom: 0; }
+  /* cover */
+  .cover { background: var(--navy); color: #fff; justify-content: center; }
+  .cover h1 { font-size: 64px; color: #fff; max-width: 980px; }
+  .cover .lead { color: #c9d5e6; font-size: 26px; }
+  .cover .kicker { color: var(--saffron); }
+  .wordmark { font-family: "IBM Plex Sans", "IBM Plex Sans Devanagari"; font-size: 30px; font-weight: 600; color: var(--saffron); margin-bottom: 26px; }
+  .cover .foot { color: #9fb2cc; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: #dfe7f2; margin-right: 10px; margin-top: 34px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); }
+  /* phone-like conversation */
+  .convo { display: flex; flex-direction: column; gap: 12px; }
+  .bubble { border-radius: 16px; padding: 14px 18px; font-size: 17px; line-height: 1.45; max-width: 92%; }
+  .she { background: var(--saffron-soft); border: 1px solid #f2d9a8; align-self: flex-start; }
+  .app { background: var(--navy); color: #fff; align-self: flex-end; }
+  .who { display: block; font: 600 11.5px/1 "IBM Plex Mono", monospace; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: 6px; }
+  .alertbox { background: var(--red-soft); border: 1px solid #f0c5c9; color: var(--red); border-radius: 14px; padding: 14px 18px; font-weight: 600; font-size: 17px; }
+  .field { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+  .field b { font-weight: 600; } .field:last-child { border-bottom: 0; }
+  .flag { color: var(--red); font-weight: 600; }
+  /* timeline */
+  .phase { position: relative; }
+  .phase .when { font: 600 13px/1 "IBM Plex Mono", monospace; color: var(--saffron); letter-spacing: .06em; margin-bottom: 10px; text-transform: uppercase; }
+  .langs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+  .lang { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
+  .lang .n { font-size: 13px; color: var(--ink-3); font-weight: 500; }
+  .lang .s { font-size: 21px; font-weight: 500; margin-top: 6px; color: var(--ink); }
+  .lang .v { font-size: 13px; color: var(--ink-3); margin-top: 8px; }
+  .flow { display: flex; align-items: stretch; gap: 0; margin-top: 34px; }
+  .step { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .arrow { width: 34px; display: grid; place-items: center; color: var(--saffron); font-size: 26px; font-weight: 700; }
+  .step h2 { font-size: 18px; } .step p { font-size: 15px; }
+  .big-quote { font-size: 30px; line-height: 1.35; font-weight: 500; color: var(--ink); max-width: 1050px; margin-top: 26px; }
+  .links p { font-size: 20px; margin-top: 10px; } .links b { color: var(--navy); }
+  .mono { font-family: "IBM Plex Mono", monospace; font-size: .92em; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Cover -->
+<section class="slide cover">
+  <div class="wordmark">आशा · Āshā Voice</div>
+  <h1>Say the visit. The registers fill themselves.</h1>
+  <p class="lead">A voice-first visit recorder for ASHA health workers: one spoken sentence at the doorstep becomes a complete visit record, with danger signs flagged on the spot. It works in six Indian languages and keeps working offline.</p>
+  <div>
+    <span class="pill"><span class="dot"></span> Working prototype</span>
+    <span class="pill">Hindi · English · Marathi · Bengali · Tamil · Telugu</span>
+    <span class="pill">Offline-first</span>
+  </div>
+  <div class="foot"><span>Sarvesh Mohite · Sardar Patel Institute of Technology, Mumbai · Maharashtra</span><span>github.com/CyberSarvesh/asha-voice</span></div>
+</section>
+
+<!-- 2 · Problem -->
+<section class="slide">
+  <div class="kicker">The problem</div>
+  <h1>India's frontline health workers spend their time writing about care instead of giving it.</h1>
+  <div class="cols c3">
+    <div class="card"><div class="num">~10 lakh</div><h2>ASHAs across India</h2><p>Accredited Social Health Activists are the first contact for pregnant women, newborns, TB patients and the elderly in their villages.</p></div>
+    <div class="card"><div class="num">Many registers</div><h2>Paper and app, often twice</h2><p>Every home visit is written up by hand in separate registers and typed again into apps on small screens, in a script and language that may not be hers.</p></div>
+    <div class="card"><div class="num">Late alerts</div><h2>Danger signs wait</h2><p>High BP with swelling in pregnancy, or a low-weight newborn, needs referral today. Spotted in a register at month-end, it is too late.</p></div>
+  </div>
+  <p class="lead" style="margin-top:28px">Patchy network, many languages and forms built for typing all make the data slower, thinner and less reliable than the care she actually gives.</p>
+  <div class="foot"><span>Āshā Voice</span><span>2</span></div>
+</section>
+
+<!-- 3 · Users -->
+<section class="slide">
+  <div class="kicker">Our users</div>
+  <h1>Built for the ASHA first, and for the people who act on her data.</h1>
+  <div class="cols c3">
+    <div class="card"><span class="tag t-sf">Primary user</span><h2>The ASHA worker</h2><ul><li>Visits 5 to 15 homes a day, on foot</li><li>Uses an entry-level Android phone with patchy data</li><li>Speaks Marathi, Hindi or her own language, often mixed with English words ("BP", "tablet")</li><li>Skilled and experienced, but short on time</li></ul></div>
+    <div class="card"><span class="tag t-navy">Receives alerts</span><h2>The ANM</h2><ul><li>Auxiliary Nurse Midwife who supervises a group of ASHAs</li><li>Needs danger cases the same day, not in a monthly report</li><li>Gets one-tap notifications with the visit's data</li></ul></div>
+    <div class="card"><span class="tag t-green">Uses the records</span><h2>PHC and block health teams</h2><ul><li>Medical officers and supervisors who plan follow-ups</li><li>Need clean, structured pregnancy, newborn, TB and daily registers</li><li>Benefit from complete, timely data</li></ul></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>3</span></div>
+</section>
+
+<!-- 4 · Solution -->
+<section class="slide">
+  <div class="kicker">The solution</div>
+  <h1>One sentence in, a checked record out.</h1>
+  <div class="cols c2" style="grid-template-columns: 1.05fr .95fr; align-items: start;">
+    <div class="convo">
+      <div class="bubble she"><span class="who">ASHA says</span>"Sunita, aath mahina, BP 140 by 95, pair mein sujan, iron ki goli band kar di"</div>
+      <div class="bubble app"><span class="who">App reads back</span>सुनीता जी, आठ महीना, BP 140 बाय 95, पैर में सूजन, आयरन गोली बंद। सही है?</div>
+      <div class="bubble she"><span class="who">ASHA</span>"BP 130 by 95" <span style="color:var(--ink-3)">(only the BP changes)</span> … "हाँ"</div>
+      <div class="alertbox">Danger: refer to PHC today. The ANM is notified in one tap.</div>
+    </div>
+    <div class="card">
+      <h2>What gets recorded</h2>
+      <div class="field"><span>Patient</span><b>Sunita (pregnancy)</b></div>
+      <div class="field"><span>Month</span><b>8</b></div>
+      <div class="field"><span>Blood pressure</span><b class="flag">130 / 95 · high</b></div>
+      <div class="field"><span>Symptoms</span><b>Swollen feet</b></div>
+      <div class="field"><span>Medicines</span><b class="flag">Iron: stopped</b></div>
+      <div class="field"><span>Alert</span><b class="flag">Red: refer today</b></div>
+      <div class="field"><span>Registers updated</span><b>Pregnancy, daily</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>4</span></div>
+</section>
+
+<!-- 5 · What it does -->
+<section class="slide">
+  <div class="kicker">What the prototype does today</div>
+  <h1>A full working loop, not a single happy path.</h1>
+  <div class="cols c4">
+    <div class="card"><h2>Plans the day</h2><p>"Aaj ka kaam batao" reads out today's visits in priority order.</p></div>
+    <div class="card"><h2>Captures visits</h2><p>Name, visit type, pregnancy month, BP, weight, symptoms, medicines and missed days, all from natural speech.</p></div>
+    <div class="card"><h2>Asks only what's missing</h2><p>"Sunita ji ka BP kitna hai?" It never asks for what was already said.</p></div>
+    <div class="card"><h2>Corrects by voice</h2><p>Say only what's wrong. Nothing else in the record is touched.</p></div>
+    <div class="card"><h2>Flags danger</h2><p>Fixed clinical rules mark visits red, orange or green the moment she says "yes".</p></div>
+    <div class="card"><h2>Notifies the ANM</h2><p>One tap sends the danger case and its data.</p></div>
+    <div class="card"><h2>Answers questions</h2><p>"Ramesh ki TB dawai kab tak hai?" is answered from her own records.</p></div>
+    <div class="card"><h2>Handles messy input</h2><p>Unclear audio, two patients with the same name, impossible values and number words ("ek sau chaalis").</p></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>5</span></div>
+</section>
+
+<!-- 6 · Field design -->
+<section class="slide">
+  <div class="kicker">Designed for the field</div>
+  <h1>Designed for a village doorstep.</h1>
+  <div class="cols c3">
+    <div class="card"><span class="tag t-navy">Offline-first</span><h2>The phone is the source of truth</h2><p>Visits save on the phone first and sync when the network returns. Understanding speech works with no network at all.</p></div>
+    <div class="card"><span class="tag t-red">Safety</span><h2>AI never decides danger</h2><p>Danger alerts come from fixed, testable rules, never from the language model. Every record is read back and confirmed before it's saved.</p></div>
+    <div class="card"><span class="tag t-sf">Voice</span><h2>Speaks like a colleague</h2><p>A calm female voice in her language, short prompts, and the mic opens again only when the app needs an answer.</p></div>
+    <div class="card"><span class="tag t-green">Professional UI</span><h2>An instrument, not a toy</h2><p>A clean clinical layout that shows everything on one screen: readings, flags and the transcript with recognised words highlighted.</p></div>
+    <div class="card"><span class="tag t-navy">Trust</span><h2>Nothing hidden</h2><p>She sees exactly what was understood, what was flagged and why, and can fix it in one sentence.</p></div>
+    <div class="card"><span class="tag t-sf">Privacy</span><h2>Keys stay on the server</h2><p>AI and voice keys never reach the phone. Without them, the app still works fully on the phone.</p></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>6</span></div>
+</section>
+
+<!-- 7 · Languages -->
+<section class="slide">
+  <div class="kicker">Six languages, end to end</div>
+  <h1>Not just translated screens: it listens, understands and speaks in each language.</h1>
+  <div class="langs">
+    <div class="lang"><div class="n">Hindi</div><div class="s">आज का काम बताओ</div><div class="v">Screens · listening · understanding · female voice</div></div>
+    <div class="lang"><div class="n">Marathi</div><div class="s">आजचे काम सांगा</div><div class="v">Screens · listening · understanding · female voice</div></div>
+    <div class="lang"><div class="n">English</div><div class="s">What's today's work</div><div class="v">Screens · listening · understanding · female voice</div></div>
+    <div class="lang"><div class="n">Bengali</div><div class="s">আজকের কাজ বলো</div><div class="v">Screens · listening · understanding · female voice</div></div>
+    <div class="lang"><div class="n">Tamil</div><div class="s">இன்றைய வேலை சொல்லுங்கள்</div><div class="v">Screens · listening · understanding · female voice</div></div>
+    <div class="lang"><div class="n">Telugu</div><div class="s">ఈరోజు పని చెప్పండి</div><div class="v">Screens · listening · understanding · female voice</div></div>
+  </div>
+  <p class="lead" style="font-size:19px">Indian scripts share one layout in Unicode, so a single understanding engine reads all of them, including mixed speech like "BP 140 बाय 95". The same visit is tested in every language: 150 automated tests.</p>
+  <div class="foot"><span>Āshā Voice</span><span>7</span></div>
+</section>
+
+<!-- 8 · How it works -->
+<section class="slide">
+  <div class="kicker">How it works</div>
+  <h1>Simple, layered, and every online part is optional.</h1>
+  <div class="flow">
+    <div class="step"><span class="tag t-sf">1 · Hear</span><h2>Speech recognition</h2><p>The phone's recogniser in the chosen language returns text as she speaks.</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><span class="tag t-navy">2 · Understand</span><h2>On-phone parser</h2><p>Names, numbers, symptoms and medicines in six languages. Works offline.</p><p style="margin-top:8px"><b>+ Claude</b> when online, for unusual phrasing, merged field by field.</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><span class="tag t-red">3 · Check</span><h2>Rules engine</h2><p>Fixed clinical thresholds produce red, orange or green alerts. Impossible values get confirmed.</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><span class="tag t-green">4 · Record</span><h2>Phone storage, then sync</h2><p>Saved on the phone, then synced and sent to the ANM when there's network.</p></div>
+    <div class="arrow">›</div>
+    <div class="step"><span class="tag t-sf">5 · Speak</span><h2>Female voice</h2><p>The phone's own voice, or Google WaveNet from the server when the phone has none.</p></div>
+  </div>
+  <p class="lead" style="font-size:18px">Web app (React, TypeScript), a small Node server, one-command Docker start. No secret keys are needed to run it.</p>
+  <div class="foot"><span>Āshā Voice</span><span>8</span></div>
+</section>
+
+<!-- 9 · Dependencies -->
+<section class="slide">
+  <div class="kicker">What it depends on</div>
+  <h1>Every dependency has a fallback.</h1>
+  <p class="lead" style="margin-top:10px;font-size:20px">So the visit always gets recorded, even when a service or the network is missing.</p>
+  <table>
+    <tr><th>Depends on</th><th>Used for</th><th>If it's missing</th></tr>
+    <tr><td>Android phone with Chrome</td><td>Running the app, the mic, phone voices</td><td>Any modern browser shows the app; typing or tapping example phrases still works</td></tr>
+    <tr><td>Speech recognition (Google, via Chrome)</td><td>Turning her voice into text</td><td>Needs network for most Indian languages today. Next step: on-device recognition (e.g. AI4Bharat models)</td></tr>
+    <tr><td>Network</td><td>Sync, AI help, server voice</td><td>Visits save on the phone and sync later. Understanding runs on the phone</td></tr>
+    <tr><td>Claude API (optional)</td><td>Understanding unusual phrasing</td><td>The on-phone parser handles the visit on its own</td></tr>
+    <tr><td>Google Cloud Text-to-Speech (optional)</td><td>A female voice where the phone has none</td><td>Uses the phone's own voice, or shows the text. A daily cap keeps it within the free tier</td></tr>
+    <tr><td>Clinical protocols</td><td>Danger thresholds (BP ≥ 140/90, newborn &lt; 2.5 kg, TB missed ≥ 3 days)</td><td>Rules are code and tested; they need sign-off from a clinician before field use</td></tr>
+    <tr><td>Government systems</td><td>Where the records finally go (e.g. RCH portal, Nikshay for TB)</td><td>Prototype syncs to a mock portal; real integration is part of the launch plan</td></tr>
+  </table>
+  <div class="foot"><span>Āshā Voice</span><span>9</span></div>
+</section>
+
+<!-- 10 · Launch plan -->
+<section class="slide">
+  <div class="kicker">Launch plan</div>
+  <h1>Prove it with real ASHAs in Maharashtra, then grow block by block.</h1>
+  <div class="cols c4">
+    <div class="card phase"><div class="when">Now · Week 0</div><h2>Prototype</h2><ul><li>Full loop working in 6 languages</li><li>Public code, Docker, live link</li><li>150 automated tests</li></ul></div>
+    <div class="card phase"><div class="when">Weeks 1–4</div><h2>Field pilot</h2><ul><li>5–10 ASHAs at one PHC in Maharashtra, Marathi and Hindi</li><li>Real recordings to tune vocabulary</li><li>Measure accuracy and time saved</li></ul></div>
+    <div class="card phase"><div class="when">Months 2–3</div><h2>Harden</h2><ul><li>Clinician review of danger rules; add more danger signs</li><li>On-device speech recognition for true offline use</li><li>Installable app (PWA) and data-privacy review (DPDP Act)</li></ul></div>
+    <div class="card phase"><div class="when">Months 4–6</div><h2>Block rollout</h2><ul><li>Partner with a district health office</li><li>Sync to existing government reporting</li><li>ANM dashboard and training kit</li></ul></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>10</span></div>
+</section>
+
+<!-- 11 · Success -->
+<section class="slide">
+  <div class="kicker">How we'll know it works</div>
+  <h1>Clear pilot measures, decided before the pilot starts.</h1>
+  <div class="cols c3">
+    <div class="card"><span class="tag t-green">Time</span><h2>Minutes per visit record</h2><p>Compared with paper registers for the same ASHA. Goal: save her time on every visit.</p></div>
+    <div class="card"><span class="tag t-navy">Accuracy</span><h2>Fields right first time</h2><p>Share of fields correct before any correction, per language and per field type.</p></div>
+    <div class="card"><span class="tag t-red">Safety</span><h2>Danger cases reaching the ANM</h2><p>Time from visit to ANM alert, and danger cases missed (target: none).</p></div>
+    <div class="card"><span class="tag t-sf">Adoption</span><h2>Still used after two weeks</h2><p>Share of visits recorded by voice in week 2, not just week 1.</p></div>
+    <div class="card"><span class="tag t-navy">Coverage</span><h2>Complete records</h2><p>Share of visits with every required field, compared with paper.</p></div>
+    <div class="card"><span class="tag t-green">Cost</span><h2>Running cost per ASHA</h2><p>Speech and voice usage per month, kept within free tiers where possible.</p></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>11</span></div>
+</section>
+
+<!-- 12 · Why this, why now -->
+<section class="slide">
+  <div class="kicker">Why it can work</div>
+  <h1>It meets ASHAs where they already are: talking.</h1>
+  <p class="big-quote">ASHAs already explain every visit out loud, to the family, the ANM and the PHC. Āshā Voice turns that explanation into the record, so documentation stops competing with care.</p>
+  <div class="cols c3" style="margin-top:34px">
+    <div class="card"><h2>No new habit to learn</h2><p>Speak naturally, in your language, with mixed English words.</p></div>
+    <div class="card"><h2>Cheap to run</h2><p>Runs on phones ASHAs already carry. Paid services are optional and capped.</p></div>
+    <div class="card"><h2>Safe by design</h2><p>Read-back before saving, and fixed rules for danger alerts.</p></div>
+  </div>
+  <div class="foot"><span>Āshā Voice</span><span>12</span></div>
+</section>
+
+<!-- 13 · Links -->
+<section class="slide cover">
+  <div class="kicker">Try it</div>
+  <h1>Āshā Voice is working today.</h1>
+  <div class="links" style="margin-top:28px">
+    <p><b style="color:var(--saffron)">Live app</b> &nbsp; <span class="mono" style="color:#fff">asha-voice-nfph.onrender.com</span> &nbsp; <span style="color:#9fb2cc">(open in Chrome; tap "Demo" for the guided tour)</span></p>
+    <p><b style="color:var(--saffron)">Code</b> &nbsp; <span class="mono" style="color:#fff">github.com/CyberSarvesh/asha-voice</span></p>
+    <p><b style="color:var(--saffron)">Run locally</b> &nbsp; <span class="mono" style="color:#fff">docker compose up --build</span> <span style="color:#9fb2cc">(no keys needed)</span></p>
+  </div>
+  <p class="lead" style="margin-top:36px">Next step: a two-week pilot with ASHAs at one PHC in Maharashtra. We're looking for a health partner to run it with.</p>
+  <div class="foot"><span>Sarvesh Mohite · Sardar Patel Institute of Technology · Maharashtra</span><span>13</span></div>
+</section>
+
+</body>
+</html>
