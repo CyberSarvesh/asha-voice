@@ -1,0 +1,18 @@
+services:
+  asha:
+    build: .
+    image: asha-awaaz:latest
+    container_name: asha-awaaz
+    ports:
+      - "${PORT:-8080}:8080"
+    # Optional: put ANTHROPIC_API_KEY in .env to turn on Claude extraction.
+    # Without it the app runs fully on the offline parser.
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
