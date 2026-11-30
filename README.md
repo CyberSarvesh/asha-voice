@@ -19,6 +19,8 @@ docker compose up --build
 
 Open http://localhost:8080. The image runs the tests and builds the app, then serves it with the small API server in `server/index.ts` (Node 24 runs the TypeScript directly). Pick another port with `PORT=3000 docker compose up`. The container runs read-only, as a non-root user, with a health check on `/api/health`. Without Docker, the same production server runs with `npm run build && npm start` (Node 22.18 or newer).
 
+**Voices:** the app always speaks in a female voice. It uses the phone's own voice when it has a female one for the language. Otherwise the server speaks it, if a key is set in `.env`: `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` (Swara, Neerja, Aarohi, Tanishaa, Pallavi, Shruti) or `GOOGLE_TTS_API_KEY` (Google's female voice per language). Audio is cached, so repeated prompts are fetched once. Without a key, a language with no voice on the device is shown on screen only. Microsoft Edge on Windows includes free online female voices for many Indian languages, so it often works there with no key.
+
 **Optional LLM:** copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. The `/api/extract` endpoint then uses Claude (structured JSON output) to extract fields. The key stays on the server. If the key is missing, or the phone is offline, extraction falls back to the on-device Hindi parser, so everything still works.
 
 ## What's implemented (maps to the brief)

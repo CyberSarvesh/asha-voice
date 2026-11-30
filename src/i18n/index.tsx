@@ -7,7 +7,7 @@ import { bn } from "./strings/bn";
 import { ta } from "./strings/ta";
 import { te } from "./strings/te";
 import { makeVoice } from "./voice";
-import { voiceFor } from "../lib/speech";
+import { canSpeakLang } from "../lib/speech";
 
 /**
  * One language setting drives everything: screen text, speech recognition,
@@ -90,7 +90,7 @@ function build(locale: Locale, setLocale: (l: Locale) => void) {
     /** Everything the app speaks, in this language. */
     voice: makeVoice(locale, { who, med, nextStep, longDate, symptom: (k) => s.symptoms[k], task: (t) => s.task[t] }),
     /** True when this phone has a text-to-speech voice for the language. */
-    hasVoice: (l: Locale) => Boolean(voiceFor(LOCALES[l].bcp47)),
+    hasVoice: (l: Locale) => canSpeakLang(LOCALES[l].bcp47),
     /** Patient name as written in this language's script. */
     pname: (p: Patient) => (p.type === "newborn" ? fill(s.name.baby, { mother: nameOf(p) }) : nameOf(p)),
     /** Respectful form used in headings ("सुनीता जी"). */

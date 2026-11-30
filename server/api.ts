@@ -2,12 +2,14 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
+import { synthesize, TTS_LANGS, ttsProvider } from "./tts.ts";
 
 /**
  * Tiny backend for the prototype:
  *   GET  /api/health   → is the LLM configured?
  *   POST /api/extract  → transcript → strict JSON visit fields (Claude)
  *   POST /api/sync     → mock "government portal" sync; stores visits in memory
+ *   POST /api/tts      → text → MP3 in a female voice (when the phone has no voice for the language)
  *
  * The API key stays here on the server and never reaches the phone.
  */
@@ -119,7 +121,24 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse) {
   const url = new URL(req.url ?? "/", "http://localhost");
 
   if (url.pathname === "/api/health" && req.method === "GET") {
-    return send(res, 200, { ok: true, llm: hasCredentials() });
+    return send(res, 200, { ok: true, llm: hasCredentials(), tts: ttsProvider() !== null });
+  }
+
+  if (url.pathname === "/api/tts" && req.method === "POST") {
+    if (!ttsProvider()) return send(res, 503, { error: "tts_not_configured" });
+    const body = (await readJson(req)) as { text?: string; lang?: string };
+    const text = body.text?.trim();
+    if (!text || text.length > 600) return send(res, 400, { error: "bad_text" });
+    if (!body.lang || !TTS_LANGS.includes(body.lang)) return send(res, 400, { error: "bad_lang" });
+    try {
+      const audio = await synthesize(text, body.lang);
+      res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": audio.length, "Cache-Control": "private, max-age=86400" });
+      res.end(audio);
+    } catch (err) {
+      console.error("[tts]", (err as Error).message);
+      send(res, 502, { error: "tts_failed" });
+    }
+    return;
   }
 
   if (url.pathname === "/api/extract" && req.method === "POST") {
