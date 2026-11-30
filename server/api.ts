@@ -114,6 +114,20 @@ async function extract(transcript: string, patients: { name: string; type: strin
   return response.parsed_output ?? null;
 }
 
+// Daily cap on synthesized characters (TTS_DAILY_CHAR_LIMIT, default 100,000, about 3M a month,
+// inside Google's free tier). Repeats of the same line are served from cache and not counted.
+const ttsDay = { day: "", chars: 0, seen: new Set<string>() };
+function ttsBudget(chars: number, key: string): boolean {
+  const today = new Date().toISOString().slice(0, 10);
+  if (ttsDay.day !== today) Object.assign(ttsDay, { day: today, chars: 0, seen: new Set<string>() });
+  if (ttsDay.seen.has(key)) return true;
+  const limit = Number(process.env.TTS_DAILY_CHAR_LIMIT ?? 100_000);
+  if (ttsDay.chars + chars > limit) return false;
+  ttsDay.chars += chars;
+  ttsDay.seen.add(key);
+  return true;
+}
+
 // In-memory "portal" for the mock sync.
 const portal = new Map<string, unknown>();
 
@@ -130,6 +144,9 @@ export async function handleApi(req: IncomingMessage, res: ServerResponse) {
     const text = body.text?.trim();
     if (!text || text.length > 600) return send(res, 400, { error: "bad_text" });
     if (!body.lang || !TTS_LANGS.includes(body.lang)) return send(res, 400, { error: "bad_lang" });
+    // A public deployment must not run up the speech bill: cap characters per day.
+    // Over the cap the phone simply shows the text (the client falls back on any error).
+    if (!ttsBudget(text.length, body.lang + "|" + text)) return send(res, 429, { error: "tts_daily_limit" });
     try {
       const audio = await synthesize(text, body.lang);
       res.writeHead(200, { "Content-Type": "audio/mpeg", "Content-Length": audio.length, "Cache-Control": "private, max-age=86400" });

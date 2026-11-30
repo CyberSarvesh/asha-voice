@@ -1,0 +1,15 @@
+# One-click deploy on Render: New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: asha-voice
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      # Optional. Set the values in the Render dashboard; never commit keys.
+      - key: GOOGLE_TTS_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: TTS_DAILY_CHAR_LIMIT
+        value: "100000"
